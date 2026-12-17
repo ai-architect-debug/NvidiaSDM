@@ -1,12 +1,13 @@
 # NvidiaSDM — GPU Assembly and CUDA Programming
 
-Three books for learning to write PTX, read native NVIDIA GPU instructions (SASS), and debug CUDA kernels. Start with the textbook if you know CUDA C++ but are new to assembly. Keep the instruction manual open for lookups, or follow the shorter tools guide to work through a complete kernel on an H100.
+Four books for learning to write PTX, read native NVIDIA GPU instructions (SASS), debug CUDA kernels, and understand the kernels an inference engine runs. Start with the textbook if you know CUDA C++ but are new to assembly. Keep the instruction manual open for lookups, follow the shorter tools guide to work through a complete kernel on an H100, or read the TensorRT book to see which kernels serve a model and how to call them.
 
 | Book (PDF) | Pages | Best for |
 | --- | ---: | --- |
 | [GPU Assembly Language Programming with PTX and SASS](./SASS-Guide.pdf) | 519 | Learning both languages through worked examples and exercises |
 | [NVIDIA SASS Instruction Set — Developer’s Manual](./NVIDIA-SASS-SDM.pdf) | 2,636 | Looking up an instruction, its operands, encoding, and observed architecture coverage |
 | [opennvcc and Visual CUDA C++](./opennvcc-guide.pdf) | 48 | Building, debugging, and profiling a fused multi-head attention kernel |
+| [TensorRT Kernel Programming (C/C++), Volume 1](./TensorRT-Kernel-Programming.pdf) | 1,157 | Finding which TensorRT kernel runs for an operator, and calling TensorRT’s own kernels from C++ |
 
 The links open the PDF files in this repository. For large files, use **Download raw file** and open the PDF locally with bookmarks enabled. Page numbers below count from the front cover as PDF page 1, not from the printed page numbers.
 
@@ -45,6 +46,23 @@ This illustrated guide follows one fused multi-head attention (FMHA) kernel thro
 - **PDF pages 34–38:** Read the timeline and examine one kernel in Nsight Compute.
 - **PDF pages 39–46:** Work with PTX and SASS projects and their host loaders.
 
+## 4. TensorRT Kernel Programming (C/C++), Volume 1
+
+**Author:** `ai-architect-debug@github` · 6 chapters · 4 appendices · covers TensorRT 10.16.1 on `sm_90`
+
+TensorRT builds an engine from a model by choosing, for every layer, one of many ready-made GPU kernels. This book is organized like a classic systems-programming text: the instructions those kernels are built from, the kernels themselves (*natives*), the engine-level host functions that choose and launch them (*operators*), and a simplified fused attention as the application. Each kernel family has a short concept introduction with public references, a C++ declaration with meaningful parameter names, its architectures, and the ONNX operators it may serve; each kernel group ends with one example program that loads TensorRT’s own kernels through a small C++ library.
+
+| Start on PDF page | Topic |
+| ---: | --- |
+| 25 | Introduction: the layers of the book, and calling a kernel by name |
+| 32 | How TensorRT works: from ONNX to an engine, to kernels, the driver, and the hardware |
+| 38 | CUDA-level kernels: 36 kernel groups, 415 families |
+| 754 | Engine-level kernels: 28 operator groups, 62 families |
+| 893 | A simplified fused multi-head attention (`fmha_v2`) |
+| 903 | From ONNX operators to engine kernels: 122 single-operator models built and read back |
+| 914 | Appendices A–C: build environment, kernel-name grammar, interface and numerical checks |
+| 922 | Appendix D: 89 kernel parameter structures |
+
 ## A first exercise across the books
 
 Open **Example 4-1 on PDF page 87** of the textbook. It computes SAXPY, `y[i] = a * x[i] + y[i]`. Find the final store and trace its data operand backward to the arithmetic instruction. Then trace the store address separately. Which register holds the index, and when does the compiler reuse it?
@@ -53,4 +71,4 @@ Use the manual’s `LDG`, `FFMA`, and `STG` entries to check the operand roles. 
 
 ## Scope and evidence
 
-These are independent, unofficial publications, not NVIDIA documentation. The repository contains the three PDFs; source trees and experiment logs referenced in the books are not bundled here. A compiler listing demonstrates a particular translation, not execution on every listed architecture. For documented PTX semantics and disassembler usage, consult the [PTX ISA](https://docs.nvidia.com/cuda/parallel-thread-execution/) and [CUDA Binary Utilities](https://docs.nvidia.com/cuda/cuda-binary-utilities/).
+These are independent, unofficial publications, not NVIDIA documentation. The repository contains the four PDFs; source trees and experiment logs referenced in the books are not bundled here. The TensorRT book describes TensorRT 10.16.1 as observed from its released libraries and engine builds: kernel groupings, parameter layouts and names are inferred, and other versions may differ. A compiler listing demonstrates a particular translation, not execution on every listed architecture. For documented PTX semantics and disassembler usage, consult the [PTX ISA](https://docs.nvidia.com/cuda/parallel-thread-execution/) and [CUDA Binary Utilities](https://docs.nvidia.com/cuda/cuda-binary-utilities/).
