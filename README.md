@@ -4,9 +4,9 @@ Four books for learning to write PTX, read native NVIDIA GPU instructions (SASS)
 
 | Book (PDF) | Pages | Best for |
 | --- | ---: | --- |
-| [GPU Assembly Language Programming with PTX and SASS](./SASS-Guide.pdf) | 519 | Learning both languages through worked examples and exercises |
-| [NVIDIA SASS Instruction Set — Developer’s Manual](./NVIDIA-SASS-SDM.pdf) | 2,636 | Looking up an instruction, its operands, encoding, and observed architecture coverage |
-| [TensorRT Kernel Programming (C/C++), Volume 1](./TensorRT-Kernel-Programming.pdf) | 1,157 | Finding which TensorRT kernel runs for an operator, and calling TensorRT’s own kernels from C++ |
+| [GPU Assembly Language Programming with PTX and SASS](./GPU-Assembly-Language-Programming-with-PTX-and-SASS.pdf) | 519 | Learning both languages through worked examples and exercises |
+| [NVIDIA SASS Instruction Set — Developer’s Manual](./NVIDIA-SASS-Instruction-Set-Developers-Manual.pdf) | 2,636 | Looking up an instruction, its operands, encoding, and observed architecture coverage |
+| [TensorRT Kernel Programming (C/C++), Volume 1](./TensorRT-Kernel-Programming-Volume-1.pdf) | 1,157 | Finding which TensorRT kernel runs for an operator, and calling TensorRT’s own kernels from C++ |
 | [Thinking in DNN Kernels](./Thinking-in-DNN-Kernels.pdf) (Draft 1) | 1,056 | Following a model from its graph to the kernels a GPU launches: fusion, compilers, recommendation systems, LLMs and serving |
 
 The links open the PDF files in this repository. For large files, use **Download raw file** and open the PDF locally with bookmarks enabled. Page numbers below count from the front cover as PDF page 1, not from the printed page numbers.

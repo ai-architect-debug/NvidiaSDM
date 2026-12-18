@@ -4,10 +4,10 @@
 
 | 书（PDF） | 页数 | 适用场景 |
 | --- | ---: | --- |
-| [GPU 汇编语言程序设计：PTX 与 SASS](./SASS-Guide.pdf) | 389 | 通过例题与习题学习两种语言 |
-| [NVIDIA SASS 指令集 — 开发者手册](./NVIDIA-SASS-SDM.pdf) | 3,057 | 查阅指令、操作数、编码及其架构覆盖范围 |
-| [TensorRT 核心算子编程（C/C++），第一卷](./TensorRT-Kernel-Programming.pdf) | 1,080 | 查找某个算子由哪个 TensorRT 核心算子执行，并从 C++ 调用 TensorRT 自身的核心算子 |
-| [深度学习核心算子编程思想](./Thinking-in-DNN-Kernels.pdf)（初稿） | 975 | 从模型的计算图一路追到 GPU 实际启动的核心算子：算子融合、编译器、推荐系统、大模型与模型服务 |
+| [GPU 汇编语言程序设计：PTX 与 SASS](./GPU-Assembly-Language-Programming-with-PTX-and-SASS_cn.pdf) | 389 | 通过例题与习题学习两种语言 |
+| [NVIDIA SASS 指令集 — 开发者手册](./NVIDIA-SASS-Instruction-Set-Developers-Manual_cn.pdf) | 3,057 | 查阅指令、操作数、编码及其架构覆盖范围 |
+| [TensorRT 核心算子编程（C/C++），第一卷](./TensorRT-Kernel-Programming-Volume-1_cn.pdf) | 1,080 | 查找某个算子由哪个 TensorRT 核心算子执行，并从 C++ 调用 TensorRT 自身的核心算子 |
+| [深度学习核心算子编程思想](./Thinking-in-DNN-Kernels_cn.pdf)（初稿） | 975 | 从模型的计算图一路追到 GPU 实际启动的核心算子：算子融合、编译器、推荐系统、大模型与模型服务 |
 
 **作者：** `ai-architect-debug@github`
 
