@@ -1,12 +1,13 @@
 # NvidiaSDM — GPU Assembly and CUDA Programming
 
-Three books for learning to write PTX, read native NVIDIA GPU instructions (SASS), and understand the kernels an inference engine runs. Start with the textbook if you know CUDA C++ but are new to assembly. Keep the instruction manual open for lookups, or read the TensorRT book to see which kernels serve a model and how to call them.
+Four books for learning to write PTX, read native NVIDIA GPU instructions (SASS), understand the kernels an inference engine runs, and think about deep-learning models as graphs of kernels. Start with the textbook if you know CUDA C++ but are new to assembly. Keep the instruction manual open for lookups, read the TensorRT book to see which kernels serve a model and how to call them, or start with *Thinking in DNN Kernels* if you know Python and want the whole path from a model to the kernels that run it.
 
 | Book (PDF) | Pages | Best for |
 | --- | ---: | --- |
 | [GPU Assembly Language Programming with PTX and SASS](./SASS-Guide.pdf) | 519 | Learning both languages through worked examples and exercises |
 | [NVIDIA SASS Instruction Set — Developer’s Manual](./NVIDIA-SASS-SDM.pdf) | 2,636 | Looking up an instruction, its operands, encoding, and observed architecture coverage |
 | [TensorRT Kernel Programming (C/C++), Volume 1](./TensorRT-Kernel-Programming.pdf) | 1,157 | Finding which TensorRT kernel runs for an operator, and calling TensorRT’s own kernels from C++ |
+| [Thinking in DNN Kernels](./Thinking-in-DNN-Kernels.pdf) (Draft 1) | 1,056 | Following a model from its graph to the kernels a GPU launches: fusion, compilers, recommendation systems, LLMs and serving |
 
 The links open the PDF files in this repository. For large files, use **Download raw file** and open the PDF locally with bookmarks enabled. Page numbers below count from the front cover as PDF page 1, not from the printed page numbers.
 
@@ -53,6 +54,27 @@ TensorRT builds an engine from a model by choosing, for every layer, one of many
 | 914 | Appendices A–C: build environment, kernel-name grammar, interface and numerical checks |
 | 922 | Appendix D: 89 kernel parameter structures |
 
+## 4. Thinking in DNN Kernels (Draft 1)
+
+**Author:** `ai-architect-debug@github` · 54 chapters · 6 appendices · runnable programs with checked output in every chapter
+
+*Explore the journey of AI industrial applications, from recommendation systems to large-scale models (LLMs).* Every deep-learning model is a computational graph, and every graph becomes a list of GPU kernels. This book follows that path for Python readers, from newcomers to senior engineers: how operators become kernels, how compilers choose and fuse them, and what production systems in recommendation, search, vision, speech, LLMs and model serving actually run. Each chapter starts from a question and a small program, tells the history of its idea with dated events, introduces the people behind the work, and ends with exercises. The worked examples ran on an NVIDIA H100 with TensorRT, plus NVIDIA A100 and AMD Instinct MI250X where noted; each chapter is marked as vendor-independent or specific to the vendors it discusses.
+
+| Start on PDF page | Topic |
+| ---: | --- |
+| 10 | Chapter 0: setting up the GPU kernel lab |
+| 26 | Part I — Models, Graphs, and Engines |
+| 115 | Part II — How the Compiler Chooses Kernels |
+| 214 | Part III — Programming the GPU |
+| 316 | Part IV — Measuring and Running Models |
+| 404 | Part V — Graph and Kernel Fusion: thirteen fusion families |
+| 664 | Part VI — Advanced Optimization Techniques |
+| 787 | Part VII — Applications: recommendation and TorchRec, search, vision and detection, speech, LLMs, ultra-large embedding tables and ultra-long user histories |
+| 936 | Part VIII — AI Model Serving: Triton Inference Server, distributed vLLM, lessons from RedisAI |
+| 986 | Appendices A–F: reading guide, model contracts, hardware, lab, claims and sources, milestones timeline |
+
+This edition is a first draft for review; text and examples may change.
+
 ## A first exercise across the books
 
 Open **Example 4-1 on PDF page 87** of the textbook. It computes SAXPY, `y[i] = a * x[i] + y[i]`. Find the final store and trace its data operand backward to the arithmetic instruction. Then trace the store address separately. Which register holds the index, and when does the compiler reuse it?
@@ -61,4 +83,4 @@ Use the manual’s `LDG`, `FFMA`, and `STG` entries to check the operand roles.
 
 ## Scope and evidence
 
-These are independent, unofficial publications, not NVIDIA documentation. The repository contains the three PDFs; source trees and experiment logs referenced in the books are not bundled here. The TensorRT book describes TensorRT 10.16.1 as observed from its released libraries and engine builds: kernel groupings, parameter layouts and names are inferred, and other versions may differ. A compiler listing demonstrates a particular translation, not execution on every listed architecture. For documented PTX semantics and disassembler usage, consult the [PTX ISA](https://docs.nvidia.com/cuda/parallel-thread-execution/) and [CUDA Binary Utilities](https://docs.nvidia.com/cuda/cuda-binary-utilities/).
+These are independent, unofficial publications, not NVIDIA documentation. The repository contains the four PDFs; source trees and experiment logs referenced in the books are not bundled here. The TensorRT book describes TensorRT 10.16.1 as observed from its released libraries and engine builds: kernel groupings, parameter layouts and names are inferred, and other versions may differ. A compiler listing demonstrates a particular translation, not execution on every listed architecture. For documented PTX semantics and disassembler usage, consult the [PTX ISA](https://docs.nvidia.com/cuda/parallel-thread-execution/) and [CUDA Binary Utilities](https://docs.nvidia.com/cuda/cuda-binary-utilities/).
